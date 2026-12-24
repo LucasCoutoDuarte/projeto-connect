@@ -2,25 +2,22 @@
 
 .header {
   background-color: v.$primary-color;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
 }
 
 .headerContainer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 2rem;
-
+  gap: 1rem;
   width: 100%;
   max-width: 80rem;
-
-  position: relative;
+  margin-inline: auto;
+  padding: 1rem 24px;
 }
 
 .Logo {
+  flex-shrink: 0;
+
   img {
     width: 3.5rem;
   }
@@ -28,13 +25,14 @@
 
 .navbarDesktop {
   display: none;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 600px;
-  width: 100%;
 
   @media (width >= 64rem) {
     display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (width >= 80rem) {
     gap: 1.25rem;
   }
 }
@@ -43,24 +41,22 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.5rem 1rem;
-  color: v.$bg-color;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid transparent;
+  color: v.$neutral-200;
   font-size: 1.125rem;
   line-height: 1.75rem;
-  transition: all 600ms;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
 
   &:hover {
-    border-bottom: 2px solid v.$neutral-100;
-    color: v.$neutral-100;
+    border-color: v.$neutral-100;
+    color: v.$bg-color;
   }
 }
 
 .linkActive {
-  border-bottom: 1px solid v.$bg-color;
+  border-color: v.$bg-color;
   color: v.$bg-color;
-  letter-spacing: 0.05em;
-}
-
-.linkDefault {
-  color: v.$neutral-200;
 }

@@ -10,7 +10,7 @@
 .HomePageContainer {
   max-width: 80rem;
   width: 100%;
-  padding: 0 24px;
+  padding: 24px;
 
   display: flex;
   flex-direction: column;
@@ -21,7 +21,6 @@
   @media (width >= 64rem) {
     justify-content: space-between;
     flex-direction: row;
-    height: 573px;
   }
 }
 
@@ -55,6 +54,7 @@
 
 .text {
   h1 {
+    margin-bottom: 0.75rem;
     font-size: 2.25rem;
     line-height: 2.5rem;
     color: v.$primary-color;
@@ -66,8 +66,8 @@
   }
 
   p {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
     color: v.$primary-color;
   }
 }
@@ -80,10 +80,11 @@
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 1rem;
-  font-family: v.$font-source;
-  color: v.$neutral-50;
+  color: v.$on-secondary;
   font-weight: 600;
-  transition: all 0.4s ease;
+  transition:
+    scale 0.4s ease,
+    box-shadow 0.4s ease;
 
   &:hover {
     scale: 1.05;
@@ -101,8 +102,8 @@
 }
 
 .stats {
-  h2 {
-    color: v.$primary-color;
+  .number {
+    font-weight: 700;
     font-size: 1.5rem;
     line-height: 2rem;
 
@@ -121,14 +122,5 @@
 
 .imageHome {
   width: 100%;
-  max-width: 100%;
-
-  @media (width >= 48rem) {
-    width: 100%;
-    max-width: 450px;
-  }
-
-  img {
-    width: 100%;
-  }
+  max-width: 450px;
 }

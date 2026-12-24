@@ -4,15 +4,40 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
+}
+
+body {
   font-family: v.$font-source;
+  background-color: v.$bg-color;
+}
+
+a {
+  color: inherit;
   text-decoration: none;
 }
 
 button {
+  font: inherit;
   cursor: pointer;
 }
 
 img {
+  display: block;
   width: 100%;
   max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid v.$border;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

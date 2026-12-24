@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className={f.footer}>
       <div className={f.footerContainer}>
         <p>
-          © 2026 Vai na Web & Empower. Todos os direitos reservados. Projeto destinado exclusivamente a fins educativos.
+          © {year} Vai na Web & Empower. Todos os direitos reservados. Projeto destinado exclusivamente a fins educativos.
         </p>
       </div>
     </footer>

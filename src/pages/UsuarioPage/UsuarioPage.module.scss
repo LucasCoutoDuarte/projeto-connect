@@ -1,44 +1,29 @@
+@use "../../styles/mixins.scss" as m;
 @use "../../styles/variables.scss" as v;
 
-.usuario,
-.usuarioContainer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
 .usuario {
-  height: fit-content;
-
-  @media (width >= 64rem) {
-    height: 573px;
-  }
-}
-
-.usuarioContainer {
+  @include m.container;
+  display: flex;
   flex-direction: column;
-  max-width: 80rem;
-  padding: 24px;
-  gap: 1rem;
-
-  img {
-    width: 320px;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 100%;
-    border: 5px solid v.$border;
-
-    @media (width >= 64rem) {
-      width: 480px;
-      height: 480px;
-    }
-  }
+  align-items: center;
+  gap: 1.5rem;
 
   @media (width >= 64rem) {
     flex-direction: row;
-    justify-content: space-between;
-    gap: 3rem;
+    gap: 4rem;
+  }
+
+  .photo {
+    width: 200px;
+    height: 200px;
+    border: 5px solid v.$border;
+    font-size: 4.5rem;
+
+    @media (width >= 64rem) {
+      width: 360px;
+      height: 360px;
+      font-size: 8rem;
+    }
   }
 }
 
@@ -46,91 +31,69 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
   gap: 1rem;
-  width: 100%;
+  text-align: center;
 
   @media (width >= 64rem) {
-    text-align: left;
     align-items: start;
-    justify-content: left;
+    text-align: left;
   }
 }
 
 .id {
-  h2 {
+  h1 {
     font-size: 2.25rem;
     line-height: 2.5rem;
   }
 
   p {
-    color: #278733;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    color: v.$success;
+    font-size: 1rem;
+    line-height: 1.5rem;
   }
 }
 
 .bio {
-  width: 400px;
-  max-width: 100%;
-  font-size: 1rem;
-  line-height: 1.25rem;
-
-  @media (width >= 64rem) {
-    width: 700px;
-  }
+  max-width: 40rem;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
 }
 
 .info {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
   align-items: center;
-  justify-content: center;
+  gap: 1rem;
+  list-style: none;
 
-  div {
-    padding: 4px 8px;
+  li {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: fit-content;
-    gap: 1rem;
+    gap: 0.5rem;
+  }
 
-    p {
-      font-size: 0.875rem;
-      line-height: 1.25rem;
-    }
+  a:hover {
+    text-decoration: underline;
   }
 
   @media (width >= 64rem) {
-    flex-direction: row;
-    justify-content: left;
+    flex-flow: row wrap;
+    gap: 1rem 2rem;
   }
 }
 
 .badges {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  list-style: none;
+}
 
-  .badge {
-    border-radius: 10px;
-    height: fit-content;
-    background-color: #d4e7d6;
-    color: #278733;
-    padding: 4px 8px;
-    font-weight: 500;
-    text-align: center;
-
-    @media (width >= 64rem) {
-      width: fit-content;
-      padding: 6px 12px;
-      border-radius: 14px;
-    }
-  }
-
-  @media (width >= 64rem) {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.badge {
+  padding: 6px 12px;
+  border-radius: 14px;
+  background-color: v.$success-bg;
+  color: v.$success;
+  font-weight: 500;
 }

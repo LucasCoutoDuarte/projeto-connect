@@ -1,0 +1,86 @@
+@use "../../styles/variables.scss" as v;
+
+.container {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border: none;
+  border-radius: 40px;
+  background: transparent;
+  color: v.$neutral-50;
+  transition: box-shadow 0.2s ease;
+
+  &:hover,
+  &.active {
+    box-shadow: v.$shadow;
+  }
+}
+
+.name {
+  font-weight: 500;
+  font-size: 0.9rem;
+  white-space: nowrap;
+
+  @media (width < 480px) {
+    display: none;
+  }
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  width: 230px;
+  padding: 8px;
+  border-radius: 8px;
+  background: v.$primary-color;
+  box-shadow: v.$shadow;
+  transform-origin: top right;
+  animation: scale-in 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+
+  & + & {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid v.$neutral-200;
+  }
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 10px 1rem;
+  border-radius: 0.5rem;
+  color: v.$neutral-100;
+  font-size: 0.9rem;
+
+  &:hover {
+    background-color: v.$highlight-bg;
+    color: v.$primary-color;
+  }
+}
+
+.linkActive {
+  background-color: v.$highlight-bg;
+  color: v.$primary-color;
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}

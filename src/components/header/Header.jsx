@@ -1,50 +1,40 @@
-import {
-  CalendarHeart,
-  GraduationCap,
-  HandHeart,
-  Home,
-  HouseHeart,
-} from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
-import Logo from "../../images/logo.png";
-import { DropdownAvatar } from "../DropdownAvatar/DropdownAvatar";
-import DropdownMobile from "../DropdownMobile/DropdownMobile";
-import h from "./header.module.scss";
-
-const navLinks = [
-  { icon: Home, label: "Início", path: "/" },
-  { icon: HandHeart, label: "Doação", path: "/doacao" },
-  { icon: HouseHeart, label: "Voluntariado", path: "/voluntariado" },
-  { icon: GraduationCap, label: "Mentoria", path: "/mentoria" },
-  { icon: CalendarHeart, label: "Eventos", path: "/eventos-e-palestras" },
-];
+import { Link, NavLink } from 'react-router-dom'
+import { mainLinks } from '../../constants/navigation'
+import Logo from '../../images/logo.png'
+import { DropdownAvatar } from '../DropdownAvatar/DropdownAvatar'
+import DropdownMobile from '../DropdownMobile/DropdownMobile'
+import h from './header.module.scss'
 
 export default function Header() {
-  const location = useLocation();
   return (
     <header className={h.header}>
       <div className={h.headerContainer}>
         <Link className={h.Logo} to="/">
-          <img alt="Logo da página dos voluntários." src={Logo} />
+          <img
+            alt="Projeto Connect, página inicial"
+            height="66"
+            src={Logo}
+            width="87"
+          />
         </Link>
-        <nav className={h.navbarDesktop}>
-          {navLinks.map((item) => {
-            const isActive = location.pathname === item.path;
-            return (
-              <Link
-                className={`${h.link} ${isActive ? h.linkActive : h.linkDefault}`}
-                key={item.path}
-                to={item.path}
-              >
-                <item.icon size={18} />
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Principal" className={h.navbarDesktop}>
+          {mainLinks.map((item) => (
+            <NavLink
+              className={({ isActive }) =>
+                `${h.link} ${isActive ? h.linkActive : ''}`
+              }
+              end
+              key={item.path}
+              to={item.path}
+            >
+              <item.icon size={18} />
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
         <DropdownAvatar />
         <DropdownMobile />
       </div>
     </header>
-  );
+  )
 }

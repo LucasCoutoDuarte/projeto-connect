@@ -1,0 +1,50 @@
+@use "./variables.scss" as v;
+
+// Área central das páginas, com a largura máxima do site.
+@mixin container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 24px;
+}
+
+@mixin page-title {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  color: v.$primary-color;
+
+  @media (width >= 64rem) {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+// Página com título e grade de cartões.
+@mixin card-page {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+
+  @media (width >= 64rem) {
+    padding-block: 48px;
+  }
+
+  h1 {
+    @include page-title;
+    text-align: center;
+  }
+}
+
+@mixin card-grid {
+  display: grid;
+  gap: 2rem;
+  width: 100%;
+  max-width: 350px;
+
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
+  }
+}

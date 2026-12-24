@@ -1,48 +1,44 @@
-import InstitutoConectaJovem from '../../images/instituto-conecta-jovem..png'
-import InstitutoGrandeFamilia from '../../images/instituto-grande-familia.png'
-import ProjetoFuturoNaEscola from '../../images/projeto-futuro-escola..png'
+import InstitutoConectaJovem from '../../images/instituto-conecta-jovem.webp'
+import InstitutoGrandeFamilia from '../../images/instituto-grande-familia.webp'
+import ProjetoFuturoNaEscola from '../../images/projeto-futuro-escola.webp'
+import InfoCard from '../../components/infoCard/infoCard'
 import d from './DoacaoPage.module.scss'
 
 const doacaoInfo = [
   {
     image: InstitutoGrandeFamilia,
-    title: 'Instituto grande familia',
-    decription:
+    title: 'Instituto Grande Família',
+    paragraphs: [
       'Contribua com alimentos não perecíveis e ajude famílias em situação de vulnerabilidade.',
+    ],
   },
   {
     image: ProjetoFuturoNaEscola,
     title: 'Projeto Futuro na Escola',
-    decription:
+    paragraphs: [
       'Doe livros, cadernos, lápis, mochilas e canetas para ajudar jovens a continuarem seus estudos com mais estrutura.',
+    ],
   },
   {
     image: InstitutoConectaJovem,
     title: 'Instituto Conecta Jovem',
-    decription:
+    paragraphs: [
       'Doe computadores usados, tablets ou celulares em bom estado para permitir que jovens tenham acesso ao mundo digital e novas oportunidades.',
+    ],
   },
 ]
 
 export default function DoacaoPage() {
   return (
-    <main className={d.doacaoPage}>
-      <div className={d.DoacaoPageContainer}>
-        <h1>Doação</h1>
+    <section className={d.page}>
+      <title>Doação | Projeto Connect</title>
+      <h1>Doação</h1>
 
-        <section className={d.doacaoGroup}>
-          {doacaoInfo.map((doar) => (
-            <article className={d.doarItem} key={doar.title}>
-              <img alt={doar.decription} loading="lazy" src={doar.image} />
-
-              <div>
-                <h2>{doar.title}</h2>
-                <p>{doar.decription}</p>
-              </div>
-            </article>
-          ))}
-        </section>
+      <div className={d.cards}>
+        {doacaoInfo.map((item) => (
+          <InfoCard key={item.title} {...item} />
+        ))}
       </div>
-    </main>
+    </section>
   )
 }

@@ -1,16 +1,18 @@
-import { ArrowRight } from "lucide-react";
-import ImageHome from "../../images/imgHome.png";
-import h from "./HomePage.module.scss";
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import ImageHome from '../../images/imgHome.webp'
+import h from './HomePage.module.scss'
 
 const stats = [
-  { number: "500+", text: "Empresas Voluntárias" },
-  { number: "1.2K+", text: "Projetos Realizados" },
-  { number: "50K+", text: "Vidas Impactadas" },
-];
+  { number: '500+', text: 'Empresas Voluntárias' },
+  { number: '1,2 mil+', text: 'Projetos Realizados' },
+  { number: '50 mil+', text: 'Vidas Impactadas' },
+]
 
 export default function HomePage() {
   return (
-    <main className={h.home}>
+    <div className={h.home}>
+      <title>Projeto Connect</title>
       <div className={h.HomePageContainer}>
         <section className={h.HomeLeft}>
           <div className={h.elements}>
@@ -22,29 +24,32 @@ export default function HomePage() {
               </p>
             </div>
 
-            <button className={h.BtnHome} type="button">
-              Cadastrar Empresa
+            <Link className={h.BtnHome} to="/cadastro">
+              Cadastrar empresa
               <ArrowRight />
-            </button>
+            </Link>
           </div>
 
           <div className={h.statsContainer}>
             {stats.map((item) => (
               <div className={h.stats} key={item.text}>
-                <h2>{item.number}</h2>
+                <p className={h.number}>{item.number}</p>
                 <p>{item.text}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className={h.imageHome}>
+        <div className={h.imageHome}>
           <img
-            alt="Imagem da home de mãos com bonecos papel e um globo."
+            alt="Mãos segurando um globo cercado por bonecos de papel coloridos de mãos dadas."
+            fetchPriority="high"
+            height="859"
             src={ImageHome}
+            width="697"
           />
-        </section>
+        </div>
       </div>
-    </main>
-  );
+    </div>
+  )
 }

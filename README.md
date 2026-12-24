@@ -28,9 +28,9 @@ SCSS – Estilização modular e escalável
 
 Lucide React – Sistema consistente de ícones
 
-Biome – Padronização e qualidade de código
+React Router – Navegação entre páginas
 
-Ultracite – Utilitários para produtividade
+ESLint – Padronização e qualidade de código
 
 Vercel – Deploy contínuo (CI/CD) e hospedagem
 
@@ -42,6 +42,16 @@ Vercel – Deploy contínuo (CI/CD) e hospedagem
 ✔ Código limpo e padronizado
 ✔ Experiência responsiva (mobile-first)
 ✔ Ambiente preparado para integração futura com back-end ou APIs REST
+
+▶️ Como rodar
+
+```bash
+npm install
+npm run dev      # ambiente de desenvolvimento
+npm run lint     # verificação do código
+npm run build    # versão de produção em dist/
+npm run preview  # testa a versão de produção
+```
 
 👨‍💻 Desenvolvedor
 
