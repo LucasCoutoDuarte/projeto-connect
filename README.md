@@ -30,6 +30,8 @@ Lucide React – Sistema consistente de ícones
 
 React Router – Navegação entre páginas
 
+Vercel Functions + PostgreSQL – API e banco de dados
+
 ESLint – Padronização e qualidade de código
 
 Vercel – Deploy contínuo (CI/CD) e hospedagem
@@ -41,7 +43,7 @@ Vercel – Deploy contínuo (CI/CD) e hospedagem
 ✔ Estrutura pronta para escalabilidade
 ✔ Código limpo e padronizado
 ✔ Experiência responsiva (mobile-first)
-✔ Ambiente preparado para integração futura com back-end ou APIs REST
+✔ Back-end próprio com contas, inscrições e cadastro de empresas
 
 ▶️ Como rodar
 
@@ -51,7 +53,22 @@ npm run dev      # ambiente de desenvolvimento
 npm run lint     # verificação do código
 npm run build    # versão de produção em dist/
 npm run preview  # testa a versão de produção
+npm test         # testes do back-end
 ```
+
+🗄️ Back-end
+
+A API fica em `server/` e é publicada pela função `api/index.js`. No computador, `npm run dev` já sobe a API junto com o site e guarda os dados em `.data/`, sem precisar instalar banco.
+
+Para publicar na Vercel:
+
+1. No projeto da Vercel, abra **Storage**, crie um banco **Neon** (PostgreSQL) e conecte ao projeto. Isso cria a variável `DATABASE_URL`.
+2. Faça um novo deploy. As tabelas são criadas durante o build.
+
+O painel em `/painel` mostra as inscrições e as empresas só para administradores. Primeiro crie a conta no site e depois libere o acesso:
+
+- **No computador:** com o `npm run dev` parado, rode `npm run admin -- seu@email.com`.
+- **Na Vercel:** no editor SQL do Neon, rode `update users set is_admin = true where email = 'seu@email.com';`
 
 👨‍💻 Desenvolvedor
 

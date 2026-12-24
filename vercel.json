@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "buildCommand": "npm run db:setup && npm run build",
+  "rewrites": [
+    { "source": "/api/:rota*", "destination": "/api?rota=:rota*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

@@ -1,25 +1,29 @@
 import Acompanhamento from '../../images/acompanhamento.webp'
 import CompartilheExperiencia from '../../images/compartilhe-experiencia.webp'
 import MentoriaCarreira from '../../images/mentoria-carreira-emprego.webp'
+import { activities } from '../../constants/activities'
 import InfoCard from '../../components/infoCard/infoCard'
 import m from './MentoriaPage.module.scss'
 
 const mentoriaInfo = [
   {
     image: MentoriaCarreira,
-    title: 'Mentoria de Carreira e Emprego',
+    activityId: 'mentoria-carreira',
+    title: activities['mentoria-carreira'],
     paragraphs: [
       'Orientação sobre currículo, entrevistas e primeiros passos no mercado de trabalho.',
     ],
   },
   {
     image: CompartilheExperiencia,
-    title: 'Compartilhe Experiência',
+    activityId: 'compartilhe-experiencia',
+    title: activities['compartilhe-experiencia'],
     paragraphs: ['Oriente jovens e profissionais iniciantes em sua área.'],
   },
   {
     image: Acompanhamento,
-    title: 'Acompanhamento',
+    activityId: 'acompanhamento',
+    title: activities['acompanhamento'],
     paragraphs: [
       'Participe como guia em jornadas de aprendizado e desenvolvimento.',
     ],
@@ -34,7 +38,7 @@ export default function MentoriaPage() {
 
       <div className={m.cards}>
         {mentoriaInfo.map((item) => (
-          <InfoCard canParticipate key={item.title} {...item} />
+          <InfoCard key={item.title} {...item} />
         ))}
       </div>
     </section>

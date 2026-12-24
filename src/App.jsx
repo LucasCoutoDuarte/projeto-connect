@@ -5,11 +5,18 @@ import {
   RouterProvider,
 } from 'react-router-dom'
 import Layout from './components/Layout/Layout'
+import RequireAuth from './components/RequireAuth/RequireAuth'
+import AuthProvider from './contexts/AuthProvider'
 import AvisoPage from './pages/AvisoPage/AvisoPage'
+import CadastroPage from './pages/CadastroPage/CadastroPage'
+import ConfiguracoesPage from './pages/ConfiguracoesPage/ConfiguracoesPage'
+import CriarContaPage from './pages/CriarContaPage/CriarContaPage'
 import DoacaoPage from './pages/DoacaoPage/DoacaoPage'
+import EntrarPage from './pages/EntrarPage/EntrarPage'
 import EventosPage from './pages/EventosPage/EventosPage'
 import HomePage from './pages/HomePage/HomePage'
 import MentoriaPage from './pages/MentoriaPage/MentoriaPage'
+import PainelPage from './pages/PainelPage/PainelPage'
 import UsuarioPage from './pages/UsuarioPage/UsuarioPage'
 import VolutariadoPage from './pages/VolutariadoPage/VolutariadoPage'
 
@@ -21,34 +28,14 @@ const router = createBrowserRouter(
       <Route element={<VolutariadoPage />} path="voluntariado" />
       <Route element={<MentoriaPage />} path="mentoria" />
       <Route element={<EventosPage />} path="eventos-e-palestras" />
-      <Route element={<UsuarioPage />} path="perfil" />
-      <Route
-        element={
-          <AvisoPage
-            text="As configurações de conta ainda não estão disponíveis."
-            title="Configurações de conta"
-          />
-        }
-        path="configuracoes"
-      />
-      <Route
-        element={
-          <AvisoPage
-            text="O login ainda não está disponível, então não há sessão para encerrar."
-            title="Sair"
-          />
-        }
-        path="sair"
-      />
-      <Route
-        element={
-          <AvisoPage
-            text="O cadastro de empresas ainda não está disponível."
-            title="Cadastrar empresa"
-          />
-        }
-        path="cadastro"
-      />
+      <Route element={<EntrarPage />} path="entrar" />
+      <Route element={<CriarContaPage />} path="criar-conta" />
+      <Route element={<CadastroPage />} path="cadastro" />
+      <Route element={<RequireAuth />}>
+        <Route element={<UsuarioPage />} path="perfil" />
+        <Route element={<ConfiguracoesPage />} path="configuracoes" />
+        <Route element={<PainelPage />} path="painel" />
+      </Route>
       <Route
         element={
           <AvisoPage
@@ -63,5 +50,9 @@ const router = createBrowserRouter(
 )
 
 export default function App() {
-  return <RouterProvider router={router} />
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  )
 }

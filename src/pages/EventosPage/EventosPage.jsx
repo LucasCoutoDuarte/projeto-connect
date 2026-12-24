@@ -1,13 +1,15 @@
 import CarreiraPrimeiroEmprego from '../../images/carreira-primeiro-emprego.webp'
 import EmpoderamentoJovem from '../../images/empoderando-jovens-futuro.webp'
 import TecnologiaTransforma from '../../images/tecnologia-que-transforma.webp'
+import { activities } from '../../constants/activities'
 import InfoCard from '../../components/infoCard/infoCard'
 import e from './EventosPage.module.scss'
 
 const eventosInfo = [
   {
     image: EmpoderamentoJovem,
-    title: 'Empoderando Jovens para o Futuro',
+    activityId: 'empoderando-jovens',
+    title: activities['empoderando-jovens'],
     paragraphs: [
       'Atividade: Palestra motivacional sobre liderança jovem e transformação social.',
       'Impacto: Inspirar adolescentes a se tornarem agentes de mudança em suas comunidades.',
@@ -15,7 +17,8 @@ const eventosInfo = [
   },
   {
     image: TecnologiaTransforma,
-    title: 'Tecnologia que Transforma',
+    activityId: 'tecnologia-transforma',
+    title: activities['tecnologia-transforma'],
     paragraphs: [
       'Atividade: Workshop de introdução à programação e inovação digital.',
       'Impacto: Preparar jovens para o mercado de trabalho através da tecnologia.',
@@ -23,7 +26,8 @@ const eventosInfo = [
   },
   {
     image: CarreiraPrimeiroEmprego,
-    title: 'Carreira e Primeiro Emprego',
+    activityId: 'primeiro-emprego',
+    title: activities['primeiro-emprego'],
     paragraphs: [
       'Atividade: Palestra com profissionais de RH sobre como preparar currículo, entrevistas e postura no mercado.',
       'Impacto: Ajudar jovens a conquistar oportunidades de trabalho.',
@@ -39,7 +43,7 @@ export default function EventosPage() {
 
       <div className={e.cards}>
         {eventosInfo.map((item) => (
-          <InfoCard canParticipate key={item.title} {...item} />
+          <InfoCard key={item.title} {...item} />
         ))}
       </div>
     </section>
