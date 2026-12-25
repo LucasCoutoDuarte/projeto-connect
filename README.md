@@ -55,12 +55,12 @@ Quem clica em "Quero participar" sem estar na conta vai para o login. Depois de 
 
 ### Linguagens
 
-| Linguagem | Parte do código | Onde é usada |
-| --- | --- | --- |
-| **JavaScript** (com JSX) | cerca de 81% | Interface, API, scripts e testes |
-| **SCSS** | cerca de 16% | Estilos de cada componente e página |
-| **SQL** | cerca de 2% | Estrutura do banco; as consultas ficam na API |
-| **HTML** | cerca de 1% | Documento base da aplicação |
+| Linguagem | Onde é usada |
+| --- | --- |
+| **JavaScript** (com JSX) | Interface, API, scripts e testes |
+| **SCSS** | Estilos de cada componente e página |
+| **SQL** | Estrutura do banco; as consultas ficam na API |
+| **HTML** | Documento base da aplicação |
 
 ### Ferramentas por camada
 
