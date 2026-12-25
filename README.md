@@ -84,7 +84,7 @@ Quem clica em "Quero participar" sem estar na conta vai para o login. Depois de 
 ## Arquitetura
 
 ```mermaid
-flowchart LR
+flowchart TB
     U([Navegador]) --> R[Interface<br/>React + Vite]
     R -->|"fetch /api (JSON)"| A[API<br/>Vercel Function]
     A --> C[server/app.js<br/>rotas e regras]
